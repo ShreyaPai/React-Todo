@@ -35,12 +35,12 @@ export default function TodoList() {
     setTodoList((prev) => prev.filter((todo) => todo.id !== id))
   }, [])
 
-  const updateTodo = (id, value) => {
+  const updateTodo = useCallback((id, value) => {
     setTodoList(prev => {
       const editedTodo = prev.map(todo => todo.id === id ? {...todo, description: value}: {...todo})
       return editedTodo;
     })
-  }
+  }, [])
 
   const todoComplete = useCallback((id) => {
     setTodoList(prev => prev.map((todo) => todo.id === id ? {...todo, completed: !todo.completed}: {...todo}))
