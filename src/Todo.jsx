@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import deleteIcon from "./assets/delete.svg";
 import editIcon from "./assets/edit.svg";
 import AddEditTodo from "./AddEditTodo";
 
-export default function Todo({ todo, deleteSelectedTodo, updateTodo, todoComplete }) {
+function Todo({ todo, deleteSelectedTodo, updateTodo, todoComplete }) {
   const [todoDesc, setTodoDesc] = useState(todo.description);
   const [isEditTodo, setIsEditTodo] = useState(false);
 
@@ -74,3 +74,5 @@ export default function Todo({ todo, deleteSelectedTodo, updateTodo, todoComplet
     </div>
   );
 }
+
+export default memo(Todo)
