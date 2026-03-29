@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Todo from "./Todo";
 import { todos } from "./assets/todos";
 import AddEditTodo from "./AddEditTodo";
@@ -31,9 +31,9 @@ export default function TodoList() {
     resetAddEditMode()
   }
 
-  const deleteSelectedTodo = (id) => {
-    setTodoList(todoList.filter((todo) => todo.id !== id))
-  }
+  const deleteSelectedTodo = useCallback((id) => {
+    setTodoList((prev) => prev.filter((todo) => todo.id !== id))
+  }, [])
 
   const updateTodo = (id, value) => {
     setTodoList(prev => {
@@ -42,9 +42,9 @@ export default function TodoList() {
     })
   }
 
-  const todoComplete = (id) => {
+  const todoComplete = useCallback((id) => {
     setTodoList(prev => prev.map((todo) => todo.id === id ? {...todo, completed: !todo.completed}: {...todo}))
-  }
+  }, [])
   return (
     <>
       <ul className="flex flex-col gap-2">
